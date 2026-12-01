@@ -7,6 +7,7 @@ Překlady jsou ve složce tools/:
   en_texty.json  česky -> anglicky pro texty a popisky v HTML
   en_js.json     dvojice [česky, anglicky] pro texty ve skriptech a stylech (v daném pořadí)
   en_kviz.json   anglický zásobník otázek kvízu (stejné pořadí a čísla jako český)
+  en_po.json     dvojice [hotové anglické HTML, náhrada] pro výjimky po překladu (např. kratší popisky v menu)
 
 Obsah jen pro jednu verzi se v české stránce značí takto:
   <span data-jen="cs">…</span>   prvek se v anglické stránce vynechá
@@ -77,6 +78,14 @@ hlava = hlava.replace('<link rel="alternate" hreflang="en" href="en/index.html">
 
 telo = telo.replace(ZNACKA, EN_ODKAZ)
 telo = re.sub(r'<!--EN#(\d+)-->', lambda m: jen_en[int(m.group(1))], telo)
+
+# --- dodatečné náhrady v hotovém anglickém těle (např. kratší popisky v menu) ---
+po = TOOLS / 'en_po.json'
+if po.exists():
+    for cz, en in json.loads(po.read_text(encoding='utf-8')):
+        if cz not in telo:
+            problemy.append('en_po.json: nenalezeno ' + cz[:90])
+        telo = telo.replace(cz, en)
 
 # --- kvíz ---
 m = re.search(r'var ZASOBNIK=(\[.*?\]);\n', skripty, re.S)
