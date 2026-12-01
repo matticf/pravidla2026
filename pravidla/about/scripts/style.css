@@ -1,0 +1,86 @@
+@font-face { font-family: 'Geogrotesque'; src: url('fonts/G-400.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Geogrotesque'; src: url('fonts/G-400i.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'Geogrotesque'; src: url('fonts/G-500.woff2') format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Geogrotesque'; src: url('fonts/G-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Geogrotesque'; src: url('fonts/G-600i.woff2') format('woff2'); font-weight: 600; font-style: italic; }
+@font-face { font-family: 'Geogrotesque'; src: url('fonts/G-700.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+:root { --modra: #102d69; --cervena: #d51223; --cerna: #000; --c80: #333; --c60: #666; --c20: #ccc; }
+@page { size: A4; margin: 16mm 16mm 17mm 20mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; font-size: 9.2pt; line-height: 1.42; color: var(--modra); margin: 0; text-align: left; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 3pt; }
+b { font-weight: 700; }
+.title .t1, .title .t2, .title .t3, h1, h2, h3, .gl .gt, .blk .lab, .pt .pn { font-family: 'Geogrotesque', Arial, sans-serif; }
+.arrow { font-family: 'Fira Sans', sans-serif; }
+
+/* title page */
+.title { page-break-after: always; padding-top: 38mm; }
+.title .t1 { font-size: 32pt; font-weight: 700; line-height: 1.1; color: var(--modra); }
+.title .t1 span { font-weight: 400; color: var(--cerna); }
+.title .t2 { font-size: 13pt; margin-top: 10mm; color: var(--cerna); font-weight: 500; }
+.title .t3 { font-size: 11pt; color: var(--modra); font-style: italic; margin-top: 2mm; }
+.title .src, .title .howto { margin-top: 12mm; max-width: 150mm; font-size: 9.2pt; border-top: 0.5pt solid var(--modra); padding-top: 3mm; color: var(--cerna); }
+.title .src b, .title .howto b { color: var(--modra); }
+.title .howto { margin-top: 6mm; }
+.title .howto .redl { color: var(--cervena); font-weight: 600; }
+.title .stamp { margin-top: 18mm; color: var(--c60); font-size: 9pt; }
+
+/* toc */
+.toc { page-break-after: always; }
+.toc table { border-collapse: collapse; width: 100%; }
+.toc td { vertical-align: top; padding: 1.2pt 0; }
+.toc .tn { width: 8mm; font-weight: 700; color: var(--cervena); }
+.toc tr.tc td { padding-top: 6pt; font-weight: 700; }
+.toc .cz { font-weight: 400; color: var(--cerna); }
+.toc .tr { font-size: 8pt; color: var(--c80); line-height: 1.5; }
+.toc .tr a b { color: var(--cervena); font-weight: 600; }
+
+h1 { font-size: 18pt; font-weight: 700; margin: 0 0 8pt; line-height: 1.2; color: var(--modra); }
+h1.plain { border-bottom: 0.75pt solid var(--modra); padding-bottom: 3pt; }
+h1 .czh, h1.plain .czh { font-weight: 400; color: var(--cerna); }
+.chap { page-break-before: always; }
+.chap > h1 { border-bottom: 0.75pt solid var(--modra); padding-bottom: 4pt; margin-bottom: 10pt; }
+.chap > h1 .no { display: inline-block; min-width: 9mm; color: var(--cervena); }
+.chap > h1 .czh { font-size: 13pt; padding-left: 9mm; }
+.lead { color: var(--c80); margin-bottom: 6pt; }
+h3.sub { font-size: 11pt; font-weight: 700; margin: 10pt 0 3pt; color: var(--modra); }
+
+#vocab, #preface, #glossary { page-break-before: always; }
+#conditions { margin-top: 14pt; }
+table.voc { border-collapse: collapse; width: 100%; font-size: 8.4pt; }
+table.voc td { padding: 1.6pt 4pt 1.6pt 0; border-bottom: 0.4pt solid var(--c20); vertical-align: top; }
+table.voc td.e { font-weight: 700; color: var(--modra); }
+table.voc td.c { color: var(--cerna); }
+table.voc td.gap { width: 6mm; border: none; }
+table.voc td.sn { width: 10mm; font-weight: 700; color: var(--cervena); }
+
+/* rule */
+.rule h2 { break-inside: avoid; page-break-inside: avoid; font-size: 12pt; font-weight: 700; margin: 12pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.5pt solid var(--modra); break-after: avoid; page-break-after: avoid; color: var(--modra); }
+.rule h2 .no { display: inline-block; min-width: 9mm; color: var(--cervena); }
+.rule h2 .czt { display: block; font-weight: 400; font-size: 10.4pt; color: var(--cerna); padding-left: 9mm; }
+.pt { position: relative; padding-left: 13mm; margin: 0 0 7pt; break-inside: auto; }
+.pt .pn { position: absolute; left: 0; top: 0.5pt; font-weight: 700; font-size: 9.2pt; color: var(--cervena); }
+.blk { position: relative; }
+.blk .lab { position: absolute; left: -5.2mm; top: 1.5pt; font-size: 6.6pt; font-weight: 700; letter-spacing: 0.02em; color: var(--cervena); }
+.blk.en { color: var(--modra); }
+.blk.en .lab { color: var(--modra); }
+.blk.en p.r { font-weight: 700; }
+.blk.cz { margin: 3pt 0 0 0; padding: 1pt 0 1pt 3mm; border-left: 1pt solid var(--cervena); color: var(--cerna); font-size: 8.9pt; }
+.blk.cz p.r { font-weight: 700; }
+p.note { font-size: 7.6pt; color: var(--c60); font-style: italic; }
+p.note.rn { margin: -2pt 0 4pt 9mm; }
+.pt .pn + .blk .lab { display: none; }
+
+/* front matter & glossary */
+.front .blk, #glossary .blk { margin-left: 7mm; }
+.front .blk.cz { margin-top: 6pt; }
+.gl { margin: 0 0 7pt; break-inside: avoid; }
+.gl .gt { font-size: 10.4pt; margin-bottom: 1.5pt; }
+.gl .gt .e { font-weight: 700; color: var(--modra); }
+.gl .gt .arrow { color: var(--cervena); }
+.gl .gt .c { font-weight: 700; color: var(--cerna); }
+
+.pt.keep { break-inside: avoid; page-break-inside: avoid; }
+.blk.en p.r, .blk.cz p.r { break-after: avoid; }

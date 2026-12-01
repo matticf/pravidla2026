@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floorball Rules 2026 EN/CZ</title>
+<style>
+/* VOICE everyday reference tool for referees and coaches, official ČF tone, bilingual in every line
+   IDEA the referee's rulebook with its penalty scale printed on the edge: every point sorted by what the whistle leads to
+   PICTURE the consequence ladder (face-off → match penalty) with true counts of offence points, which is also the filter
+   COLOUR white paper, ČF blue #102d69 ink, ČF red #d51223 accent and marks; night = ČF blue ground, white ink
+   TYPE Geogrotesque throughout, the same faces as Florbal srozumitelně (../fonts)
+   LAYOUT laptop: title band, sticky tabs + search, ladder column left, results right; phone: title, ladder as scroller, results */
+@font-face{font-family:"Geogrotesque";src:url("../fonts/G01-Rg.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Geogrotesque";src:url("../fonts/G01_Md.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Geogrotesque";src:url("../fonts/G01-SmBd.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Geogrotesque";src:url("../fonts/G01_Bd.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--modra:#102d69;--cervena:#d51223;--bg:light-dark(#fff,#102d69);--ink:light-dark(#102d69,#fff);--cz:light-dark(#000,#fff);--mut:light-dark(#666,#ccc);--line:light-dark(#102d69,#ccc);--soft:light-dark(#f2f2f2,#1b3a7a);--hair:light-dark(#ccc,#3d5690);--acc:light-dark(#d51223,#fff);--mark:light-dark(#ffe2e5,#d51223);--geo:"Geogrotesque",Arial,sans-serif;--txt:"Geogrotesque",Arial,"Liberation Sans",Helvetica,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--txt);font-variant-ligatures:none;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--geo);font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cervena);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.geo{font-family:var(--geo)}
+.en{color:var(--ink)}
+.czt{color:var(--cz)}
+
+.top{padding-top:clamp(24px,4vw,48px);padding-bottom:0}
+.top h1{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.01em}
+.top h1 span{font-weight:400;color:var(--cz)}
+.top h1 .dot{font-style:normal}
+.top p{margin:10px 0 0;max-width:68ch;font-family:var(--geo);font-size:17px;line-height:1.45}
+.top p .cz2{display:block;color:var(--mut)}
+.mrizka{height:20px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--cervena) 0 5px,transparent 5px 34px),repeating-linear-gradient(0deg,var(--cervena) 0 5px,transparent 5px 18px);background-position:-12px 3px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 85%);mask-image:linear-gradient(90deg,#000 0,#000 40%,transparent 85%)}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1 1 520px}
+.tabs a{flex:none;font-family:var(--geo);font-weight:600;font-size:15px;line-height:1.15;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.tabs a small{font-weight:400;font-size:13px;color:var(--mut)}
+.tabs a:hover{background:var(--soft)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.tabs a[aria-current=page] small{color:inherit;opacity:.8}
+.vzhled{order:3;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-family:var(--geo);font-weight:600;font-size:14px}
+.vzhled:hover{border-color:var(--cervena)}
+.vzhled i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);background:linear-gradient(90deg,#fff 50%,#102d69 50%)}
+.hledat{flex:1 1 300px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:0 6px 0 14px;min-height:44px;background:var(--bg)}
+.hledat:focus-within{border-color:var(--cervena)}
+.hledat svg{flex:none;width:18px;height:18px;stroke:var(--ink)}
+.hledat input::-webkit-search-cancel-button{display:none}
+.hledat input{flex:1;border:0;background:transparent;font-size:16px;padding:10px 0;outline:none}
+.hledat button{border:0;background:transparent;cursor:pointer;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--mut)}
+.hledat button:hover{background:var(--soft)}
+
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:88px;display:grid;gap:18px;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.lbl{font-family:var(--geo);font-weight:700;font-size:13px;color:var(--mut);margin-bottom:6px}
+.lbl span{font-weight:400}
+.ladder{display:grid;gap:2px}
+.ladder button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 30px;grid-template-rows:auto 6px;gap:2px 8px;padding:7px 8px;border-radius:8px;cursor:pointer;min-height:44px}
+.ladder button:hover{background:var(--soft)}
+.ladder button:focus-visible{outline:3px solid var(--cervena)}
+.ladder button.on{background:var(--ink);color:var(--bg)}
+.ladder .nm{font-family:var(--geo);font-weight:600;font-size:14.5px;line-height:1.2}
+.ladder .nm small{display:block;font-weight:400;font-size:13px;opacity:.75}
+.ladder .ct{font-family:var(--geo);font-weight:700;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;align-self:center}
+.ladder .tr{grid-column:1/3;height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.ladder .tr i{display:block;height:100%;background:var(--cervena)}
+.ladder button.on .tr{background:color-mix(in srgb,var(--bg) 25%,transparent)}
+.ladder .sep{height:1px;background:var(--hair);margin:6px 0}
+.ctl{display:grid;gap:8px}
+.ctl select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;min-height:44px;cursor:pointer;font-family:var(--geo);font-weight:600;font-size:14px;line-height:1.15;padding:4px}
+.seg button small{display:block;font-weight:400;font-size:12.5px;opacity:.75}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-family:var(--geo);font-size:14.5px}
+.chk input{width:20px;height:20px;accent-color:var(--cervena)}
+.reset{justify-self:start;border:1.5px solid var(--line);background:transparent;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;font-family:var(--geo);font-weight:600}
+.reset:hover{border-color:var(--cervena)}
+
+.found{font-family:var(--geo);font-size:15px;color:var(--mut);margin-bottom:12px}
+.found b{color:var(--ink)}
+.grp{margin-bottom:28px}
+.grp>h2{font-size:24px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-bottom:6px;border-bottom:1.5px solid var(--line);margin-bottom:10px}
+.grp>h2 .no{color:var(--acc)}
+.grp>h2 small{font-weight:400;font-size:18px;color:var(--cz)}
+.shrn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;padding:12px 16px;border-left:4px solid var(--cervena);background:var(--soft);margin-bottom:12px;font-size:14.5px}
+.shrn .czt{font-weight:700}
+.shrn details{grid-column:1/-1;margin-top:4px}
+.shrn summary{cursor:pointer;font-family:var(--geo);font-weight:600;min-height:32px;display:flex;align-items:center}
+.shrn ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.shrn li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.shrn li .n{font-family:var(--geo);font-weight:700;color:var(--acc)}
+.shrn li .en{color:var(--mut)}
+
+.pt{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.pt .n{font-family:var(--geo);font-weight:700;font-size:17px;color:var(--acc);text-decoration:none;font-variant-numeric:tabular-nums;padding-top:1px}
+.pt .n:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--geo);font-size:12.5px;line-height:1.2;font-weight:700;padding:3px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);background:transparent;white-space:nowrap;cursor:pointer}
+.chip small{font-weight:400;opacity:.85}
+button.chip:hover{border-color:var(--cervena)}
+.chip.k-vu{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.k-ts,.chip.k-tt,.chip.k-tdku{background:var(--cervena);color:#fff;border-color:var(--cervena)}
+.chip.k-m2,.chip.k-v4,.chip.k-o10{border-color:var(--cervena);color:var(--acc)}
+.chip.k-v4{border-width:3px;border-style:double}
+.chip.k-o10{border-style:dashed}
+.chip.sg{border-color:var(--hair);font-variant-numeric:tabular-nums}
+.chip.sg::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cervena)}
+.lng{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px}
+.lng+.lng{margin-top:8px}
+.lng .tag{font-family:var(--geo);font-weight:700;font-size:11.5px;padding-top:3px;color:var(--mut)}
+.lng.cz .tag{color:var(--acc)}
+.lng p{margin:0 0 4px}
+.lng .r{font-weight:700}
+.lng.cz{color:var(--cz)}
+.lng.cz>div{border-left:1.5px solid var(--cervena);padding-left:10px}
+.lng .i{font-size:14px}
+.hide-i .lng .i{display:none}
+.pozn{font-size:13px;color:var(--mut);font-style:italic;margin:6px 0 0}
+.empty{padding:28px;border:1.5px dashed var(--hair);border-radius:8px;font-family:var(--geo);font-size:17px}
+details.ost>summary{cursor:pointer;font-family:var(--geo);font-weight:700;font-size:20px;padding:10px 0;border-bottom:1.5px solid var(--line)}
+
+.tw{overflow-x:auto}
+table.tah{width:100%;border-collapse:collapse;font-size:14px}
+.tah th{font-family:var(--geo);text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px 10px 6px 0;border-bottom:1.5px solid var(--line)}
+.tah td{padding:8px 10px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.tah td.b{font-family:var(--geo);font-weight:700;color:var(--acc);white-space:nowrap;width:64px}
+.tah td.b button{all:unset;cursor:pointer}
+.tah td.b button:hover{text-decoration:underline}
+.tah td .czt{font-weight:700;display:block}
+.tah td .en{display:block;color:var(--ink);margin-top:2px}
+.tah td.s{width:140px}
+.tah td.s .chips span{white-space:nowrap}
+.tah tr.gh td{font-family:var(--geo);font-size:19px;font-weight:700;padding-top:22px;border-bottom:1.5px solid var(--line)}
+.tah tr.gh td small{font-weight:400;color:var(--cz);font-size:16px;margin-left:8px}
+
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.sigs h2{font-size:22px;grid-column:1/-1;margin-top:12px}
+.sig{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.sig .no{font-family:var(--geo);font-weight:700;font-size:30px;line-height:1;color:var(--acc)}
+.sig h3{font-size:17px}
+.sig h3 small{display:block;font-weight:400;font-size:15px;color:var(--cz)}
+.sig p{margin:0;font-size:14px}
+.sig .refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.gl div{padding:12px 0;border-bottom:1px solid var(--hair)}
+.gl dt{font-family:var(--geo);font-weight:700;font-size:17px}
+.gl dt span{color:var(--cz)}
+.gl dt i{font-style:normal;color:var(--cervena);margin:0 6px}
+.gl dd{margin:4px 0 0;font-size:14px}
+.gl dd.czt{margin-top:4px}
+
+.dif{list-style:none;margin:0;padding:0;max-width:900px}
+.dif li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.dif .n{font-family:var(--geo);font-weight:700;color:var(--acc)}
+.dif .n button{all:unset;cursor:pointer}
+.lead{font-family:var(--geo);font-size:17px;max-width:70ch;margin:0 0 16px}
+.lead .cz2{display:block;color:var(--mut)}
+.mat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:1100px}
+.mat li{border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.mat li>a{font-family:var(--geo);text-decoration:none;color:var(--ink);display:grid;gap:2px}
+.mat li>a b{font-size:19px;color:var(--ink)}
+.mat li>a span{font-size:14px;color:var(--mut)}
+.mat li>a:hover b{color:var(--acc);text-decoration:underline}
+.mat p{margin:0;font-size:14px}
+.mat code{font-size:13px;background:var(--soft);padding:0 4px;border-radius:3px}
+.mat p .cz2{display:block;color:var(--mut);margin-top:2px}
+.mat a.gh{color:var(--acc);font-family:var(--geo);font-weight:600;margin-left:4px}
+@media(max-width:700px){.mat{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding-block:20px 32px;font-family:var(--geo);font-size:13.5px;color:var(--mut)}
+
+.mob{display:none}
+@media(max-width:900px){
+.layout{grid-template-columns:minmax(0,1fr);gap:16px}
+.side{position:static;max-height:none;overflow:visible;padding:0}
+.ladder{align-items:stretch;grid-auto-flow:column;grid-auto-columns:minmax(150px,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.ladder button{scroll-snap-align:start;border:1px solid var(--hair);grid-template-rows:1fr 6px}
+.ladder .sep{display:none}
+.ctl.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gl{grid-template-columns:minmax(0,1fr)}
+.shrn{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+.top h1 span{display:block}.top h1 .dot{display:none}
+.ctl.row{grid-template-columns:minmax(0,1fr)}
+.pt{grid-template-columns:minmax(0,1fr)}
+.tah thead{display:none}.tah tr{display:grid;grid-template-columns:64px minmax(0,1fr);padding-block:6px;border-bottom:1px solid var(--hair)}.tah td{border:0;padding:2px 8px 2px 0}.tah td.s{grid-column:2;width:auto}.tah tr.gh{display:block}.tah tr.gh td{display:block}
+.dif li{grid-template-columns:70px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Floorball Rules 2026 <span><i class="dot">· </i>Pravidla florbalu 2026</span></h1>
+<p>Every rule and interpretation in English and Czech, with full-text search and grouping by what an offence leads to.<span class="cz2">Všechna pravidla a jejich výklad anglicky i česky, s fulltextovým vyhledáváním a seskupením podle toho, k čemu přestupek vede.</span></p>
+<div class="mrizka" aria-hidden="true"></div>
+</div></header>
+
+<div class="bar band"><div class="wrap">
+<nav class="tabs" aria-label="Sections · Části">
+<a href="#pravidla" data-v="pravidla">Rules<small>Pravidla</small></a>
+<a href="#tahak" data-v="tahak">Offence cheat sheet<small>Tahák přestupků</small></a>
+<a href="#signaly" data-v="signaly">Signs<small>Signály</small></a>
+<a href="#slovnik" data-v="slovnik">Glossary<small>Slovníček</small></a>
+<a href="#about" data-v="about">About<small>Podklady</small></a>
+<a href="../en/">Floorball explained<small>Florbal srozumitelně</small></a>
+</nav>
+<button class="vzhled" id="vz" type="button" aria-label="Switch theme · Přepnout vzhled"><i></i><span id="vzt">Blue · Modrá</span></button>
+<label class="hledat" for="q"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="q" type="search" placeholder="Search · Hledat – e.g. goalkeeper area, brankoviště, 507.8, 912" autocomplete="off"><button id="qx" type="button" aria-label="Clear · Smazat" hidden>×</button></label>
+</div></div>
+
+<main class="band"><div class="wrap">
+<section class="view" id="v-pravidla">
+<div class="layout">
+<aside class="side">
+<div><div class="lbl">Consequence <span>· Následek</span></div><div class="ladder" id="ladder"></div></div>
+<div class="ctl row">
+<div><div class="lbl">Chapter <span>· Kapitola</span></div><select id="ch" aria-label="Chapter · Kapitola"></select></div>
+<div><div class="lbl">Sign <span>· Signál</span></div><select id="sg" aria-label="Sign · Signál"></select></div>
+</div>
+<div class="ctl">
+<div class="lbl">Group by <span>· Seskupit</span></div>
+<div class="seg" id="grp"><button type="button" data-g="kap">Chapters<small>Kapitoly</small></button><button type="button" data-g="nas">Consequences<small>Následky</small></button></div>
+<label class="chk"><input type="checkbox" id="vyk" checked> Show interpretation · Zobrazit výklad</label>
+<button class="reset" type="button" id="rst">Reset · Zrušit filtry</button>
+</div>
+</aside>
+<div id="res" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="view" id="v-tahak" hidden>
+<p class="lead">All offences in one place, ordered by consequence from face-off to match penalty. Click a number for the full text.<span class="cz2">Všechny přestupky na jednom místě, seřazené podle následku od vhazování po trest do konce utkání. Klik na číslo otevře celé znění.</span></p>
+<div class="tw"><table class="tah"><thead><tr><th>Point · Bod</th><th>Offence · Přestupek</th><th>Sign · Signál</th></tr></thead><tbody id="tah"></tbody></table></div>
+</section>
+
+<section class="view" id="v-signaly" hidden><div class="sigs" id="sigs"></div></section>
+
+<section class="view" id="v-slovnik" hidden>
+<p class="lead">Glossary terms with both definitions, in English alphabetical order.<span class="cz2">Pojmy ze Slovníku pojmů s oběma definicemi, v abecedním pořadí anglického znění.</span></p>
+<dl class="gl" id="gl"></dl>
+</section>
+
+<section class="view" id="v-about" hidden>
+<p class="lead">Source materials of this app, as they are in the repository.<span class="cz2">Podklady k této aplikaci tak, jak jsou v repozitáři.</span></p>
+<ul class="mat">
+<li><a href="../en/"><b>Floorball explained</b><span>Florbal srozumitelně</span></a><p>Illustrated overview of the rules for spectators and beginners, with signs, comics and a quiz. <a class="gh" href="../">Česká verze</a><span class="cz2">Grafický přehled pravidel pro diváky a laiky.</span></p></li>
+<li><a href="about/pdf/Pravidla-florbalu-2026-EN-CZ-vyukovy-prehled.pdf"><b>Study guide EN/CZ</b><span>Výukový přehled EN/CZ</span></a><p>PDF, A4, 64 pages. IFF order; full English text of every point with the Czech text and interpretation below it.<span class="cz2">PDF, A4, 64 stran. V pořadí IFF; u každého bodu úplné anglické znění a pod ním české znění s výkladem.</span></p></li>
+<li><a href="about/sources/iff-rules-2026.md"><b>IFF Rules of the Game 2026</b><span>Markdown</span></a><p>Rules and Interpretations, valid from 1 July 2026. In the file, <code>**507.8**</code> marks the rule and lines starting with <code>&gt;</code> the interpretation. <a class="gh" href="https://github.com/matticf/pravidla2026/blob/main/pravidla/about/sources/iff-rules-2026.md">View on GitHub</a><span class="cz2">© International Floorball Federation.</span></p></li>
+<li><a href="about/sources/pravidla-florbalu-2026.md"><b>Pravidla florbalu a jejich výklad 2026</b><span>Markdown</span></a><p>Czech edition (Český florbal), valid from 1 July 2026, incl. chapter 12 corrections. <a class="gh" href="https://github.com/matticf/pravidla2026/blob/main/pravidla/about/sources/pravidla-florbalu-2026.md">View on GitHub</a><span class="cz2">České znění vč. kap. 12 Opravy pravidel; v soutěžích ČF rozhoduje.</span></p></li>
+<li><a href="rules.json"><b>App data</b><span>Data aplikace · JSON</span></a><p>All 194 points, 54 rules, 33 signs and 55 glossary terms used by this app.<span class="cz2">Všechny body, pravidla, signály a pojmy, ze kterých aplikace čte.</span></p></li>
+<li><a href="https://github.com/matticf/pravidla2026/tree/main/pravidla/about/scripts"><b>Build scripts</b><span>Skripty · Python, Node.js</span></a><p>Rebuild the PDF and the app data from the Markdown sources. See the README for steps.<span class="cz2">Z Markdownu znovu sestaví PDF i data aplikace; postup je v README.</span></p></li>
+<li><a href="https://github.com/matticf/pravidla2026/blob/main/pravidla/about/README.md"><b>README</b><span>Popis projektu</span></a><p>What is in the repository, how to run the app locally and how to rebuild everything.<span class="cz2">Co repozitář obsahuje, jak aplikaci spustit a jak vše znovu sestavit.</span></p></li>
+<li><a href="https://github.com/matticf/pravidla2026/tree/main/pravidla"><b>GitHub repository</b><span>Repozitář matticf/pravidla2026, složka pravidla</span></a><p>Source code and history of all changes.<span class="cz2">Zdrojový kód a historie změn.</span></p></li>
+</ul>
+</section>
+</div></main>
+
+<footer class="band"><div class="wrap">Sources · Zdroje: IFF Rules of the Game 2026 (© International Floorball Federation) · Pravidla florbalu a jejich výklad, edice 2026, Český florbal, platná od 1. 7. 2026, vč. kap. 12 Opravy pravidel. In Czech Floorball competitions the Czech text is binding · Rozhoduje české znění.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>{let o='';for(const c of s){const f=c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();o+=f.length===1?f:c.toLowerCase().slice(0,1)}return o};
+let D=null,toks=[],numQ=null;
+const st={view:'pravidla',cat:'',ch:'',sg:'',g:'kap',vyk:true};
+try{const s=JSON.parse(localStorage.getItem('pf26')||'{}');if(s.g)st.g=s.g;if(s.vyk===false)st.vyk=false}catch(e){}
+const root=document.documentElement;let theme='light';
+try{theme=localStorage.getItem('cf-vzhled')||localStorage.getItem('pf26-theme')||'light'}catch(e){}
+const setTheme=t=>{theme=t;root.setAttribute('data-theme',t);$('#vzt').textContent=t==='light'?'Blue · Modrá':'White · Bílá';try{localStorage.setItem('cf-vzhled',t)}catch(e){}};
+setTheme(theme);
+$('#vz').addEventListener('click',()=>setTheme(theme==='light'?'dark':'light'));
+const save=()=>{try{localStorage.setItem('pf26',JSON.stringify({g:st.g,vyk:st.vyk}))}catch(e){}};
+
+function hl(t){
+  t=String(t);if(!toks.length)return E(t);
+  const f=fold(t),hit=new Array(t.length).fill(false);
+  for(const k of toks){let i=f.indexOf(k);while(i>-1){for(let j=i;j<i+k.length;j++)hit[j]=true;i=f.indexOf(k,i+k.length)}}
+  let o='',on=false;
+  for(let i=0;i<t.length;i++){if(hit[i]&&!on){o+='<mark>';on=true}if(!hit[i]&&on){o+='</mark>';on=false}o+=E(t[i])}
+  return o+(on?'</mark>':'');
+}
+const matchText=s=>{const f=fold(s);return toks.every(k=>f.includes(k))};
+function setQ(v){
+  v=v.trim();numQ=null;toks=[];
+  if(/^\d{3}(\.\d{1,2})?$/.test(v))numQ=v;
+  else toks=fold(v).split(/\s+/).filter(x=>x.length>1).map(x=>x.length>=5?x.replace(/[aeiouy]+$/,''):x);
+  $('#qx').hidden=!v;
+}
+
+const catBy={};let catOrder=[];
+function ptText(p){return [p.n,...p.ct,...p.ci,...p.et,...p.ei].join(' ')}
+function ptMatch(p){
+  if(numQ){if(numQ.includes('.'))return p.n===numQ;return p.r===numQ||p.sig.includes(numQ)}
+  return !toks.length||matchText(ptText(p)+' '+(D.rmap[p.r].cz)+' '+(D.rmap[p.r].en));
+}
+function filtered(ignoreCat){
+  return D.points.filter(p=>(ignoreCat||!st.cat||p.cat===st.cat)&&(!st.ch||p.ch==st.ch)&&(!st.sg||p.sig.includes(st.sg))&&ptMatch(p));
+}
+function chipCat(c){const k=catBy[c];return k?`<button type="button" class="chip k-${c}" data-cat="${c}">${E(k.en)} <small>· ${E(k.cz)}</small></button>`:''}
+function chipSig(s){const x=D.smap[s];return `<button type="button" class="chip sg" data-sig="${s}" title="${x?E(x.en+' · '+x.cz):''}">${s}</button>`}
+function ptHTML(p){
+  const ch=[chipCat(p.cat),...p.sig.map(chipSig)].join('');
+  const lang=(cls,tag,t,i)=>t.length?`<div class="lng ${cls}"><span class="tag">${tag}</span><div>${t.map(x=>`<p class="r">${hl(x)}</p>`).join('')}${i.map(x=>`<p class="i">${hl(x)}</p>`).join('')}</div></div>`:`<div class="lng ${cls}"><span class="tag">${tag}</span><div><p class="pozn">${cls==='en'?'Not included in the IFF Rules of the Game 2026.':'—'}</p></div></div>`;
+  return `<article class="pt" id="bod-${p.n.replace('.','-')}"><a class="n" href="#bod-${p.n.replace('.','-')}">${p.n}</a><div>${ch?`<div class="chips">${ch}</div>`:''}${lang('en','EN',p.et,p.ei)}${lang('cz','CZ',p.ct,p.ci)}${p.nt.map(t=>`<p class="pozn">Pozn.: ${E(t)}</p>`).join('')}</div></article>`;
+}
+function catHead(c){
+  const k=catBy[c];
+  return `<h2><span class="no">${k.off}</span> ${E(k.en)} <small>· ${E(k.cz)}</small></h2><div class="shrn"><div class="en">${E(k.sen)}</div><div class="czt">${E(k.scz)}</div>${k.keys.length?`<details><summary>Key rules · Klíčová pravidla (${k.keys.map(x=>x.n).join(', ')})</summary><ul>${k.keys.map(x=>`<li><span class="n">${x.n}</span><div><div class="en">${E(x.en)}</div><div class="czt">${E(x.cz)}</div></div></li>`).join('')}</ul></details>`:''}</div>`;
+}
+function renderLadder(){
+  const base=filtered(true),cnt={};base.forEach(p=>{if(p.cat)cnt[p.cat]=(cnt[p.cat]||0)+1});
+  const mx=Math.max(1,...Object.values(cnt));
+  const b=(id,cz,en,n,w)=>`<button type="button" data-cat="${id}" class="${st.cat===id?'on':''}" aria-pressed="${st.cat===id}"><span class="nm">${E(en)}<small>${E(cz)}</small></span><span class="ct">${n}</span><span class="tr"><i style="width:${w}%"></i></span></button>`;
+  let h=b('','Vše','All',base.length,100);
+  catOrder.forEach((c,i)=>{const k=catBy[c];if(c==='nb')h+='<div class="sep"></div>';h+=b(c,k.cz,k.en,cnt[c]||0,Math.round((cnt[c]||0)/mx*100))});
+  $('#ladder').innerHTML=h;
+}
+function renderRules(){
+  renderLadder();
+  const list=filtered(false);
+  document.querySelectorAll('#grp button').forEach(b=>b.classList.toggle('on',b.dataset.g===st.g));
+  const res=$('#res');res.classList.toggle('hide-i',!st.vyk);
+  if(!list.length){res.innerHTML=`<div class="found"><b>0</b> points · bodů</div><div class="empty">Nothing found. Try another word, a rule number or reset the filters.<br><span style="color:var(--mut)">Nic nenalezeno. Zkuste jiné slovo, číslo pravidla nebo zrušte filtry.</span></div>`;return}
+  let h=`<div class="found"><b>${list.length}</b> ${list.length===1?'point':'points'} · ${list.length===1?'bod':list.length<5?'body':'bodů'}</div>`;
+  if(st.g==='nas'){
+    catOrder.forEach(c=>{const ps=list.filter(p=>p.cat===c);if(ps.length)h+=`<section class="grp">${catHead(c)}${ps.map(ptHTML).join('')}</section>`});
+    const rest=list.filter(p=>!p.cat);
+    if(rest.length)h+=`<details class="ost"${st.cat||toks.length||numQ||st.sg?' open':''}><summary>Other rules · Ostatní pravidla (${rest.length})</summary>${rest.map(ptHTML).join('')}</details>`;
+  }else{
+    let r=null;
+    D.chapters.forEach(c=>{const ps=list.filter(p=>p.ch===c.n);if(!ps.length)return;h+=`<section class="grp"><h2><span class="no">${c.n}</span> ${E(c.en)} <small>· ${E(c.cz)}</small></h2>`;r=null;
+      ps.forEach(p=>{if(p.r!==r){r=p.r;const R=D.rmap[r];h+=`<h3 style="font-size:18px;margin:16px 0 2px"><span style="color:var(--acc)">${r}</span> ${hl(R.en)} <span style="font-weight:400;color:var(--mut)">· ${hl(R.cz)}</span></h3>`}h+=ptHTML(p)});h+='</section>'});
+  }
+  res.innerHTML=h;
+}
+function renderTah(){
+  const rows=D.points.filter(p=>p.cat&&p.cat!=='br'&&ptMatch(p));
+  let h='';
+  catOrder.filter(c=>c!=='br').forEach(c=>{const ps=rows.filter(p=>p.cat===c);if(!ps.length)return;const k=catBy[c];
+    h+=`<tr class="gh"><td colspan="3">${E(k.en)}<small>${E(k.cz)} · ${k.off}</small></td></tr>`;
+    ps.forEach(p=>{const strip=a=>a.join(' ').replace(/\s*\((\d{3}(,\s*\d{3})*|bez signálu|no offence sign|příslušný signál[^)]*|prescribed offence sign)\)\s*$/,'');
+      h+=`<tr><td class="b"><button type="button" data-go="${p.n}">${p.n}</button></td><td><span class="en">${hl(strip(p.et)||'Not in IFF Rules 2026')}</span><span class="czt">${hl(strip(p.ct)||'—')}</span></td><td class="s"><div class="chips">${p.sig.map(chipSig).join('')||'<span style="color:var(--mut);font-size:13px">none · bez signálu</span>'}</div></td></tr>`})});
+  $('#tah').innerHTML=h||`<tr><td colspan="3"><div class="empty">Nothing found · Nic nenalezeno</div></td></tr>`;
+}
+function renderSig(){
+  const ok=s=>numQ?s.n===numQ||s.refs.includes(numQ):!toks.length||matchText([s.n,s.cz,s.en,s.gcz,s.gen].join(' '));
+  let h='';
+  [['8','Consequence signs · Následky'],['9','Offence signs · Přestupky']].forEach(([d,t])=>{const ss=D.signals.filter(s=>s.n[0]===d&&ok(s));if(!ss.length)return;
+    h+=`<h2>${t}</h2>`+ss.map(s=>`<div class="sig"><span class="no">${s.n}</span><h3>${hl(s.en)}<small>${hl(s.cz)}</small></h3><p class="en">${hl(s.gen)}</p><p class="czt">${hl(s.gcz)}</p>${s.refs.length?`<div class="refs">${s.refs.map(r=>`<button type="button" class="chip" data-go="${r}">${r}</button>`).join('')}</div>`:''}</div>`).join('')});
+  $('#sigs').innerHTML=h||'<div class="empty">Nothing found · Nic nenalezeno</div>';
+}
+function renderGl(){
+  const gs=D.glossary.filter(g=>!toks.length||matchText([g.en,g.cz,...g.den,...g.dcz].join(' ')));
+  $('#gl').innerHTML=gs.map(g=>`<div><dt>${hl(g.en)}<i>→</i><span>${hl(g.cz)}</span></dt><dd class="en">${g.den.map(hl).join(' ')}</dd><dd class="czt">${g.dcz.map(hl).join(' ')}${g.note?` <span class="pozn">(${E(g.note)})</span>`:''}</dd></div>`).join('')||'<div class="empty">Nothing found · Nic nenalezeno</div>';
+}
+function render(){
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+st.view);
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.v===st.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  ({pravidla:renderRules,tahak:renderTah,signaly:renderSig,slovnik:renderGl,about:()=>{}})[st.view]();
+}
+function go(n){$('#q').value=n;setQ(n);st.cat='';st.ch='';st.sg='';$('#ch').value='';$('#sg').value='';location.hash='bod-'+n.replace('.','-');}
+function route(){
+  const h=location.hash.slice(1);
+  const m=h.match(/^bod-(\d{3})-?(\d{0,2})$/);
+  if(m){st.view='pravidla';st.cat='';st.ch='';st.sg='';$('#ch').value='';$('#sg').value='';const n=m[2]?m[1]+'.'+m[2]:m[1];if($('#q').value.trim()!==n){$('#q').value=n;setQ(n)}render();const el=document.getElementById(h);if(el)el.scrollIntoView({block:'start'});return}
+  st.view=['pravidla','tahak','signaly','slovnik','about'].includes(h)?h:'pravidla';render();
+}
+
+function boot(d){
+  D=d;D.rmap={};d.rules.forEach(r=>D.rmap[r.n]=r);D.smap={};d.signals.forEach(s=>D.smap[s.n]=s);
+  d.cats.forEach(c=>catBy[c.id]=c);catOrder=d.cats.map(c=>c.id);
+  $('#ch').innerHTML='<option value="">All · Všechny</option>'+d.chapters.filter(c=>c.n<=7).map(c=>`<option value="${c.n}">${c.n} ${E(c.en)} · ${E(c.cz)}</option>`).join('');
+  $('#sg').innerHTML='<option value="">All · Všechny</option>'+d.signals.filter(s=>s.n[0]==='9').map(s=>`<option value="${s.n}">${s.n} ${E(s.en)} · ${E(s.cz)}</option>`).join('');
+  $('#vyk').checked=st.vyk;
+  route();
+}
+
+let tm;
+$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{setQ(e.target.value);if(/^bod-/.test(location.hash.slice(1)))history.replaceState(null,'','#'+st.view);render()},140)});
+$('#qx').addEventListener('click',()=>{$('#q').value='';setQ('');if(/^bod-/.test(location.hash.slice(1)))history.replaceState(null,'','#pravidla');render();$('#q').focus()});
+$('#ch').addEventListener('change',e=>{st.ch=e.target.value;render()});
+$('#sg').addEventListener('change',e=>{st.sg=e.target.value;render()});
+$('#vyk').addEventListener('change',e=>{st.vyk=e.target.checked;save();render()});
+$('#grp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.g;save();render()});
+$('#rst').addEventListener('click',()=>{st.cat='';st.ch='';st.sg='';$('#ch').value='';$('#sg').value='';$('#q').value='';setQ('');history.replaceState(null,'','#pravidla');render()});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-cat]');if(c&&!c.closest('.tabs')){st.cat=st.cat===c.dataset.cat&&c.closest('.ladder')?'':c.dataset.cat;if(c.closest('.pt'))st.g='nas';render();if(!c.closest('.ladder'))$('#res').scrollIntoView({block:'start'});return}
+  const s=e.target.closest('[data-sig]');if(s){st.sg=s.dataset.sig;$('#sg').value=st.sg;st.view='pravidla';if(location.hash!=='#pravidla')location.hash='pravidla';else render();return}
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+});
+window.addEventListener('hashchange',route);
+fetch('rules.json').then(r=>r.json()).then(boot).catch(()=>{$('#res').innerHTML='<div class="empty">Data could not be loaded. · Data se nepodařilo načíst.</div>'});
+}
+</script>
+</body>
+</html>

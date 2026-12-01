@@ -74,6 +74,7 @@ hlava = hlava.replace('<html lang="cs">', '<html lang="en">')
 hlava = re.sub(r'<title>([^<]+)</title>', lambda m: '<title>' + preloz(m.group(1)) + '</title>', hlava)
 hlava = re.sub(r'(<meta name="description" content=")([^"]+)"', lambda m: m.group(1) + preloz(m.group(2)) + '"', hlava)
 hlava = hlava.replace('url("fonts/', 'url("../fonts/')
+telo = telo.replace('href="pravidla/', 'href="../pravidla/')
 hlava = hlava.replace('<link rel="alternate" hreflang="en" href="en/index.html">', '<link rel="alternate" hreflang="cs" href="../index.html">')
 
 telo = telo.replace(ZNACKA, EN_ODKAZ)

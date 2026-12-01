@@ -140,6 +140,8 @@ h3{font-size:21px;line-height:28px;font-weight:600}
 /* čísla pravidel */
 .pr{display:inline-block;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.02em;color:var(--text-tlumeny);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pr::before{content:"§ ";color:var(--text-akcent)}
+.pr a,.vysvetleni a.bod{color:inherit;text-decoration:underline;text-decoration-color:var(--cf-cervena);text-decoration-thickness:1.5px;text-underline-offset:2px}
+.pr a:hover,.vysvetleni a.bod:hover{color:var(--text-akcent)}
 .karta .pr{margin-top:auto;padding-top:4px}
 .komiks figcaption .pr{margin-top:2px}
 
@@ -626,7 +628,7 @@ section.kap{counter-increment:kap}
     </ul>
     </div>
     <a class="jazyk" href="../index.html" hreflang="cs" lang="cs" aria-label="Česká verze">CZ</a>
-    <a class="jazyk pravidla" href="https://matticf.github.io/Rules-2026-EN-CZ/" title="Full text of the rules in English and Czech">Rules</a>
+    <a class="jazyk pravidla" href="../pravidla/" title="Full text of the rules in English and Czech">Rules</a>
     <button type="button" class="vzhled" id="vzhled" aria-pressed="false" aria-label="Switch to dark mode">
       <svg class="ik-slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--cf-cervena)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="var(--cf-cervena)" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="ik-mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="var(--cf-cervena)"/></svg>
@@ -1356,7 +1358,7 @@ section.kap{counter-increment:kap}
     <div class="mrizka" aria-hidden="true" style="margin:0 0 var(--s4);height:32px"></div>
     <p><b>Czech Floorball</b></p>
     <p class="drobny">A simplified overview based on the IFF Rules of the Game, 2026 edition, valid from 1 July 2026, on their Czech edition (Pravidla florbalu a jejich výklad) and on the Czech referee seminar on the 2026 rule changes (5 September 2026). The quiz draws on Czech Floorball’s question bank for testing novice referees 2026. In case of doubt, the full text of the rules applies. Questions about the rules: pravidla@ceskyflorbal.cz</p>
-    <p class="drobny" style="margin-top:8px">Full text of the rules in English and Czech: <a href="https://matticf.github.io/Rules-2026-EN-CZ/">Floorball Rules 2026 · Pravidla florbalu 2026 (EN/CZ)</a></p>
+    <p class="drobny" style="margin-top:8px">Full text of the rules in English and Czech: <a href="../pravidla/">Floorball Rules 2026 · Pravidla florbalu 2026 (EN/CZ)</a></p>
   </div>
 </footer>
 
@@ -1967,6 +1969,26 @@ section.kap{counter-increment:kap}
       el.classList.add('rv');el.style.transitionDelay=(i%4)*70+'ms';io.observe(el);
     });
   })();
+})();
+</script>
+<script>
+(function(){
+  /* ---------- Čísla pravidel jako odkazy na plné znění (pravidla/) ---------- */
+  var BASE=document.documentElement.lang==='en'?'../pravidla/':'pravidla/',TITUL='Full text of rule ';
+  var SEL='.pr, .vysvetleni .drobny',RE=/\b(\d{3})\.(\d{1,2})\b/g;
+  function odkazy(el){
+    if(el.getAttribute('data-odkazy'))return;el.setAttribute('data-odkazy','1');
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),uzly=[],n;while((n=w.nextNode()))uzly.push(n);
+    uzly.forEach(function(u){
+      if(u.parentNode.closest('a'))return;var s=u.nodeValue,m,i=0,f=document.createDocumentFragment();RE.lastIndex=0;
+      while((m=RE.exec(s))){f.appendChild(document.createTextNode(s.slice(i,m.index)));var a=document.createElement('a');
+        a.href=BASE+'#bod-'+m[1]+'-'+m[2];a.className='bod';a.title=TITUL+m[0];a.textContent=m[0];f.appendChild(a);i=RE.lastIndex}
+      if(i){f.appendChild(document.createTextNode(s.slice(i)));u.parentNode.replaceChild(f,u)}
+    });
+  }
+  function projdi(root){if(root.nodeType!==1)return;if(root.matches(SEL))odkazy(root);Array.prototype.forEach.call(root.querySelectorAll(SEL),odkazy)}
+  projdi(document.body);
+  new MutationObserver(function(zm){zm.forEach(function(z){Array.prototype.forEach.call(z.addedNodes,projdi)})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 
