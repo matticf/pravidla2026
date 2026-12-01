@@ -54,6 +54,8 @@ button{font-family:inherit;color:inherit}
 .fact + .fact{padding-left:var(--s3);border-left:1px solid var(--linka)}
 .fact b{font-size:40px;line-height:44px;font-weight:700;font-variant-numeric:tabular-nums}
 .fact span{font-size:14px;line-height:20px}
+.fact-pozn{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s3);padding-block:12px;border-top:1px solid var(--linka);border-bottom:1px solid var(--linka);font-size:14px;line-height:21px}
+.fact-pozn p{flex:1 1 320px;min-width:0;margin:0;max-width:88ch}
 .mrizka{height:56px;margin-top:var(--s5);
   background:
     repeating-linear-gradient(90deg,var(--motiv) 0 6px,transparent 6px 38px),
@@ -74,8 +76,10 @@ button{font-family:inherit;color:inherit}
 .vzhled .ik-mesic{display:none}
 :root[data-theme="dark"] .vzhled .ik-slunce{display:none}
 :root[data-theme="dark"] .vzhled .ik-mesic{display:block}
-@media (max-width:600px){.vzhled .lbl{display:none}.vzhled{padding:6px}}
+.vzhled .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vzhled{padding:6px}
 .nav ul{display:flex;gap:var(--s4);list-style:none;margin:0;padding:12px 0;white-space:nowrap}
+@media (max-width:600px){.nav ul{gap:var(--s3)}.nav .wrap{gap:var(--s2)}}
 .nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:15px}
 .nav a:hover{color:var(--text-akcent)}
 
@@ -601,6 +605,10 @@ section.kap{counter-increment:kap}
       <div class="fact"><b>3 × 20</b><span>minut čistého času, mezi třetinami pauza</span></div>
       <div class="fact"><b>40 × 20</b><span>metrů má hřiště ohraničené mantinelem</span></div>
     </div>
+    <div class="fact-pozn">
+      <span class="chip">Mládež</span>
+      <p>Čísla výše platí pro dospělé. Soutěže mládeže se hrají často na menších hřištích, rozměry hřiště, počet hráčů i délku zápasu stanoví předpis dané soutěže. Nejmenší kategorie hrají jen ve formátu 3 + 1 (tři hráči s florbalkou a brankář), třeba na polovičním hřišti 18 × 10 m.</p>
+    </div>
   </div>
   <div class="mrizka" aria-hidden="true"></div>
 </header>
@@ -611,19 +619,14 @@ section.kap{counter-increment:kap}
     <ul>
       <li><a href="#hriste">Hřiště</a></li>
       <li><a href="#hraci">Hráči</a></li>
-      <li><a href="#cas">Čas</a></li>
       <li><a href="#zakazano">Co se nesmí</a></li>
-      <li><a href="#preruseni">Po zapískání</a></li>
       <li><a href="#tresty">Tresty</a></li>
-      <li><a href="#goly">Góly</a></li>
       <li><a href="#signaly">Signály</a></li>
-      <li><a href="#rozhodci">Pískáte vy</a></li>
-      <li><a href="#slovnik">Slovníček</a></li>
       <li><a href="#kviz">Kvíz</a></li>
     </ul>
     </div>
     <a class="jazyk" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-    <a class="jazyk pravidla" href="https://matticf.github.io/Rules-2026-EN-CZ/" title="Úplné znění pravidel anglicky i česky">Pravidla EN/CZ</a>
+    <a class="jazyk pravidla" href="https://matticf.github.io/Rules-2026-EN-CZ/" title="Úplné znění pravidel anglicky i česky">Pravidla</a>
     <button type="button" class="vzhled" id="vzhled" aria-pressed="false" aria-label="Přepnout na tmavý vzhled">
       <svg class="ik-slunce" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--cf-cervena)"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="var(--cf-cervena)" stroke-width="2" stroke-linecap="round"/></svg>
       <svg class="ik-mesic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="var(--cf-cervena)"/></svg>
